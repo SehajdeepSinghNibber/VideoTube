@@ -5,7 +5,7 @@ import { upload } from "../middleware/multer.middleware.js";
 const userRouter = Router()
 
 userRouter.route("/register").post(
-    uplaod.fields([
+    upload.fields([
         {
             name: "avatar",
             maxCount: 1

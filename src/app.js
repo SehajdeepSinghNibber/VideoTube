@@ -22,6 +22,6 @@ import userRouter from './routes/user.routes.js'
 
 // routes declaration
 
-app.use("/api/vi/users",userRouter)
+app.use("/api/v1/users",userRouter)
 
 export { app }

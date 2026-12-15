@@ -1,20 +1,20 @@
 import ApiError from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { User } from "../models/user.model.js";
-import { uploadOnCloudinary } from "../utils/cloudinary.js"
+import uploadOnCloudinary from "../utils/cloudinary.js"
 import { ApiResponse } from "../utils/ApiResponse.js";
 
 export const registerUser = asyncHandler( async(req,res)=>{
     
-    const {username, fullName, email, password} = req.body()
+    const {username, fullName, email, password} = req.body
 
-    if([fullName, username, password, email].some((field)=>{
-        field?.trim()===""
-    })){
-        throw new ApiError(400,"All fields are required")
+    if ([fullName, username, password, email].some((field) => {
+        return field?.trim() === ""
+    })) {
+        throw new ApiError(400, "All fields are required")
     }
 
-    const existingUser = User.findOne({
+    const existingUser = await User.findOne({
         $or: [{username},{email}]
     })
 
@@ -22,9 +22,9 @@ export const registerUser = asyncHandler( async(req,res)=>{
         throw new ApiError(409,"User with this email or username already exists")
     }
 
-    const avatarLocalPath = req.files?.avatar[0]?.path
-    const coverImageLocalPath = req.files?.coverImage[0]?.path
-
+    const avatarLocalPath = req.files?.avatar?.[0]?.path
+    const coverImageLocalPath = req.files?.coverImage?.[0]?.path
+    
     if(!avatarLocalPath){
         throw new ApiError(400, "Avatar file is required")
     }
@@ -36,7 +36,7 @@ export const registerUser = asyncHandler( async(req,res)=>{
         throw new ApiError(400, "Avatar file is required")
     }
 
-    await User.create({
+    const user = await User.create({
         fullName,
         email,
         avatar: avatar.url,
