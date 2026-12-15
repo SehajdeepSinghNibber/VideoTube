@@ -16,4 +16,12 @@ app.use(express.urlencoded({extended: true, limit: "16kb"})) // extended meaning
 app.use(express.static("public"))
 app.use(cookieParser())
 
+// routes import 
+
+import userRouter from './routes/user.routes.js'
+
+// routes declaration
+
+app.use("/api/vi/users",userRouter)
+
 export { app }
